@@ -1,11 +1,11 @@
 package year2026
 import utils.*
+import utils.Helpers.counted
 
 fun main() {
     val input = Input.get(2026, 1)
     val ids = input.asLongLines().flatten()
-    val count = mutableMapOf<Long, Long>()
-    ids.forEach { id -> count.compute(id) { _, v -> if (v == null) 1 else v + 1 } }
+    val count = ids.counted()
     
     fun part1(): Any {
         val order = count.toList().sortedByDescending { it.second }

@@ -1,7 +1,9 @@
 package year2026
 
 import utils.*
+import utils.Helpers.counted
 import kotlin.math.abs
+import kotlin.streams.toList
 
 fun main() {
     val input = Input.get(2026, 2).asString()
@@ -32,8 +34,7 @@ fun main() {
     }
 
     fun part2(): Any {
-        val count = mutableMapOf<Char, Long>()
-        input.chars().forEach { count.compute(it.toChar()) { _, v -> (v ?: 0) + 1 } }
+        val count = input.chars().toList().map { it.toChar() }.counted()
 
         var at = 0
         var prev = 0
