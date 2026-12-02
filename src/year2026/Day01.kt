@@ -1,11 +1,11 @@
 package year2026
 import utils.*
-import utils.Helpers.counted
+import utils.Helpers.countItems
 
 fun main() {
     val input = Input.get(2026, 1)
     val ids = input.asLongLines().flatten()
-    val count = ids.counted()
+    val count = ids.countItems()
     
     fun part1(): Any {
         val order = count.toList().sortedByDescending { it.second }

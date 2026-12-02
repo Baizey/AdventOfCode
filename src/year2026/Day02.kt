@@ -1,8 +1,7 @@
 package year2026
 
 import utils.*
-import utils.Helpers.counted
-import kotlin.math.abs
+import utils.Helpers.countItems
 import kotlin.streams.toList
 
 fun main() {
@@ -34,7 +33,7 @@ fun main() {
     }
 
     fun part2(): Any {
-        val count = input.chars().toList().map { it.toChar() }.counted()
+        val count = input.chars().toList().map { it.toChar() }.countItems()
 
         var at = 0
         var prev = 0

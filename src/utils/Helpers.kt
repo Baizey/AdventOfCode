@@ -2,13 +2,11 @@ package utils
 
 import utils.Input.submit
 import utils.grid.Nav
-import java.util.stream.IntStream
-import java.util.stream.Stream
 
 object Helpers {
     fun Any.println(level: Int? = null) = if (level != null) submit(level) else println(this)
 
-    fun <T> List<T>.counted(): Map<T, Long> {
+    fun <T> List<T>.countItems(): Map<T, Long> {
         val map = mutableMapOf<T, Long>()
         this.forEach { map.compute(it) { _, v -> (v ?: 0) + 1 } }
         return map
