@@ -1,10 +1,8 @@
 import java.io.File
 import java.time.LocalDate
-import java.time.Month
-import kotlin.math.min
 
 fun main() {
-    TemplateGenerator.generate(2025)
+    TemplateGenerator.generate(2026)
 }
 
 object TemplateGenerator {
@@ -32,7 +30,7 @@ object TemplateGenerator {
                 println("Part 2: " + part2())
             }
         """.trimIndent()
-                val dayFile = File("src\\year$year\\Day$dayWithStart.kt")
+                val dayFile = File("src/year$year/Day$dayWithStart.kt").absoluteFile
                 if (dayFile.exists()) continue
                 dayFile.parentFile.mkdirs()
                 dayFile.createNewFile()
@@ -48,11 +46,11 @@ object TemplateGenerator {
     }
 
     private fun migrate1(year: Int, day: Int) {
-        val oldFile = File("src\\year$year\\Day$day.kt")
+        val oldFile = File("src/year$year/Day$day.kt")
         if (oldFile.exists()) {
             val content = oldFile.readText()
             val dayWithStart = String.format("%02d", day)
-            val newFile = File("src\\year$year\\Day$dayWithStart.kt")
+            val newFile = File("src/year$year/Day$dayWithStart.kt")
             newFile.createNewFile()
             newFile.writeText(content)
             oldFile.delete()
