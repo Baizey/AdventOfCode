@@ -1,8 +1,8 @@
 package year2026
 
-import utils.*
+import utils.Helpers.eachPoint
+import utils.Input
 import utils.grid.Direction
-import utils.grid.Nav
 import kotlin.math.min
 
 fun main() {
@@ -15,21 +15,15 @@ fun main() {
     fun part1(): Any {
         var count = 0L
 
-        for (y in 0..maxY) {
-            val maxYBox = maxY - y
-            if (maxYBox < 1) continue
-            for (x in 0..<maxX) {
-                if (grid[y][x] != wall) continue
-                val maxBox = min(maxX - x, maxYBox)
-                if (maxBox < 1) continue
-                val at = Nav(x, y)
-                for (i in 1L..maxBox) {
-                    val tmp = at.clone(Direction.east, i)
-                    if (tmp.value(grid) != wall) continue
-                    if (tmp.move(Direction.south, i).value(grid) != wall) continue
-                    if (tmp.move(Direction.west, i).value(grid) != wall) continue
-                    count++
-                }
+        grid.eachPoint { at ->
+            if (at.value(grid) != wall) return@eachPoint
+            val maxBox = min(maxX - at.x, maxY - at.y)
+            eachPoint(1, maxBox, 0, 0) {
+                val tmp = at.clone(Direction.east, it.x)
+                if (tmp.value(grid) != wall) return@eachPoint
+                if (tmp.move(Direction.south, it.x).value(grid) != wall) return@eachPoint
+                if (tmp.move(Direction.west, it.x).value(grid) != wall) return@eachPoint
+                count++
             }
         }
 
@@ -38,31 +32,18 @@ fun main() {
 
     fun part2(): Any {
         var count = 0L
-        for (y in 0..<maxY) {
-            val maxYBox = maxY - y
-            for (x in 0..<maxX) {
-                if (grid[y][x] != wall) continue
-                val maxXBox = maxX - x
-                val at = Nav(x, y)
-                for (deltaX in 1L..maxXBox) {
-                    for (deltaY in 0L..maxYBox) {
-                        val tmp = at.clone()
 
-                        tmp.move(Direction.east, deltaX)
-                        tmp.move(Direction.south, deltaY)
-                        if (tmp.valueOrNull(grid) != wall) continue
-
-                        tmp.move(Direction.south, deltaX)
-                        tmp.move(Direction.west, deltaY)
-                        if (tmp.valueOrNull(grid) != wall) continue
-
-                        tmp.move(Direction.west, deltaX)
-                        tmp.move(Direction.north, deltaY)
-                        if (tmp.valueOrNull(grid) != wall) continue
-
-                        count++
-                    }
-                }
+        grid.eachPoint { at ->
+            if (at.value(grid) != wall) return@eachPoint
+            eachPoint(1, maxX - at.x, 0, maxY - at.y) {
+                val tmp = at.clone()
+                tmp.move(Direction.east, it.x).move(Direction.south, it.y)
+                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                tmp.move(Direction.south, it.x).move(Direction.west, it.y)
+                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                tmp.move(Direction.west, it.x).move(Direction.north, it.y)
+                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                count++
             }
         }
 

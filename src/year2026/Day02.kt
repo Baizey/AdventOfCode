@@ -33,7 +33,7 @@ fun main() {
     }
 
     fun part2(): Any {
-        val count = input.chars().toList().map { it.toChar() }.countItems()
+        val count = input.asIterable().countItems()
 
         var at = 0
         var prev = 0

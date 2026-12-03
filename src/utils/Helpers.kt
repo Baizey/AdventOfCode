@@ -6,10 +6,28 @@ import utils.grid.Nav
 object Helpers {
     fun Any.println(level: Int? = null) = if (level != null) submit(level) else println(this)
 
-    fun <T> List<T>.countItems(): Map<T, Long> {
+    fun <T> Iterable<T>.countItems(): Map<T, Long> {
         val map = mutableMapOf<T, Long>()
         this.forEach { map.compute(it) { _, v -> (v ?: 0) + 1 } }
         return map
+    }
+
+    fun <T> List<List<T>>.eachPoint(lambda: (it: Nav) -> Unit) {
+        val maxX = this[0].lastIndex
+        val maxY = this.lastIndex
+        for (y in 0..maxY) {
+            for (x in 0..maxX) {
+                lambda(Nav(x, y))
+            }
+        }
+    }
+
+    fun eachPoint(minX: Long, maxX: Long, minY: Long, maxY: Long, lambda: (it: Nav) -> Unit) {
+        for (y in minY..maxY) {
+            for (x in minX..maxX) {
+                lambda(Nav(x, y))
+            }
+        }
     }
 
     fun <T> List<List<T>>.splitBy(splitBy: (List<T>) -> Boolean): List<List<List<T>>> {
