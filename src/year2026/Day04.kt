@@ -9,7 +9,7 @@ fun main() {
     val joker = '?'
 
     fun isValid(chunks: List<String>, size: Int): Boolean {
-        for (i in 0..size) {
+        for (i in 0..<size) {
             val hasIssue = chunks
                 .filter { it.length > i && it[i] != joker }
                 .map { it[i] }
