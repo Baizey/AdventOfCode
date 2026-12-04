@@ -1,6 +1,7 @@
 package utils
 
 import utils.Input.submit
+import utils.grid.Bounds
 import utils.grid.Nav
 
 object Helpers {
@@ -22,7 +23,7 @@ object Helpers {
         }
     }
 
-    fun eachPoint(minX: Long, maxX: Long, minY: Long, maxY: Long, lambda: (it: Nav) -> Unit) {
+    fun Bounds.eachPoint(lambda: (it: Nav) -> Unit) {
         for (y in minY..maxY) {
             for (x in minX..maxX) {
                 lambda(Nav(x, y))
