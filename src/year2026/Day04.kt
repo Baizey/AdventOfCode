@@ -1,7 +1,6 @@
 package year2026
 
-import utils.*
-import kotlin.collections.map
+import utils.Input
 import kotlin.math.max
 
 fun main() {
@@ -10,7 +9,12 @@ fun main() {
 
     fun isInvalid(chunks: List<String>, size: Int): Boolean {
         for (i in 0..<size) {
-            val hasIssue = chunks.filter { it.length > i && it[i] != joker }.map { it[i] }.distinct().count() > 1
+            val hasIssue = chunks.asSequence()
+                .mapNotNull { it.getOrNull(i) }
+                .filter { it != joker }
+                .distinct()
+                .drop(1)
+                .any()
             if (hasIssue) return true
         }
         return false
