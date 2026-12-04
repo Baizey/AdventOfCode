@@ -8,25 +8,20 @@ fun main() {
     val lines = Input.get(2026, 4).asLines()
     val joker = '?'
 
-    fun isValid(chunks: List<String>, size: Int): Boolean {
+    fun isInvalid(chunks: List<String>, size: Int): Boolean {
         for (i in 0..<size) {
-            val hasIssue = chunks
-                .filter { it.length > i && it[i] != joker }
-                .map { it[i] }
-                .distinct()
-                .count() > 1
-            if (hasIssue) return false
+            val hasIssue = chunks.filter { it.length > i && it[i] != joker }.map { it[i] }.distinct().count() > 1
+            if (hasIssue) return true
         }
-        return true
+        return false
     }
 
     fun solveLine(line: String): Int {
         val min = max(1, line.replace("?", "").chars().distinct().count()).toInt()
         val max = line.length
         for (size in min..max) {
-            val chunks = line.chunked(size)
-            if (!isValid(chunks, size)) continue
-            return size
+            if (isInvalid(line.chunked(size), size)) continue
+            else return size
         }
         return line.length
     }
