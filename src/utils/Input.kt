@@ -42,7 +42,7 @@ object Input {
         }
 
 
-        val file = File(at.absolutePath, "resources\\$year\\day_$fileDay.txt")
+        val file = File(at.absolutePath, "resources/$year/day_$fileDay.txt")
         println("Info : https://adventofcode.com/$year/day/$day")
 
         if (file.exists()) {
