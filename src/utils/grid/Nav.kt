@@ -2,8 +2,12 @@ package utils.grid
 
 import utils.grid.Direction.none
 
+data class FixedNav(val x: Long, val y: Long)
+
 class Nav(var x: Long, var y: Long, var dir: Direction = none) {
     constructor(x: Int, y: Int, direction: Direction = none) : this(x.toLong(), y.toLong(), direction)
+
+    fun fixed() = FixedNav(x, y)
 
     fun xyDirs(stepsAway: Long = 1L): List<Nav> {
         return if (stepsAway == 1L)
