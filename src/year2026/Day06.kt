@@ -38,9 +38,11 @@ fun main() {
 
     fun part2(): Any {
         val target = 2026L
-        val anchors = mapOf(1L to (47 to 30), 2L to (29 to 59), 3L to (56 to 35))
-        fun distancesFrom(start: Long): Map<Long, Int> {
-            val distances = mutableMapOf(start to 0)
+        val light1 = Nav(47, 30)
+        val light2 = Nav(29, 59)
+
+        fun distancesFrom(start: Long): Map<Long, Long> {
+            val distances = mutableMapOf(start to 0L)
             val frontier = ArrayDeque<Long>()
             frontier.addLast(start)
             while (frontier.isNotEmpty()) {
@@ -56,42 +58,24 @@ fun main() {
         }
 
         val corners = sharedGraph.values.filter { it.edges.size == 2 }.map { it.id }
+        val fromCorner = distancesFrom(corners.first())
+        val otherCorners = corners.drop(1)
+        val side = otherCorners.minOf { fromCorner.getValue(it) }
+        val adjacent = otherCorners.filter { fromCorner.getValue(it) == side }
 
-        val fromA = distancesFrom(corners.first())
-        val cornerB = corners.drop(1).minBy { fromA.getValue(it) }
-        val side = fromA.getValue(cornerB)
-        val fromB = distancesFrom(cornerB)
-
-        fun localPosition(id: Long): Pair<Int, Int> {
-            val a = fromA.getValue(id)
-            val b = fromB.getValue(id)
-            // From adjacent corners: a = x + y, b = (side - x) + y.
-            return (a - b + side) / 2 to (a + b - side) / 2
+        val targetShiftByAnchorShift = adjacent.associate { neighbor ->
+            val fromNeighbor = distancesFrom(neighbor)
+            fun offset(id: Long) = (fromCorner.getValue(id) + fromNeighbor.getValue(id) - side) / 2
+            val origin = offset(1L)
+            (offset(2L) - origin) to (offset(target) - origin)
         }
 
-        val positions = (anchors.keys + target).associateWith(::localPosition)
-        val (localOriginX, localOriginY) = positions.getValue(1L)
-        val (originX, originY) = anchors.getValue(1L)
-        val signs = listOf(-1, 1)
-        val matches = buildList {
-            for (swapAxes in listOf(false, true)) {
-                for (xSign in signs) for (ySign in signs) {
-                    fun place(id: Long): Pair<Int, Int> {
-                        val (x, y) = positions.getValue(id)
-                        val dx = x - localOriginX
-                        val dy = y - localOriginY
-                        return (originX + xSign * (if (swapAxes) dy else dx)) to
-                                (originY + ySign * (if (swapAxes) dx else dy))
-                    }
-
-                    if (anchors.all { (id, coordinates) -> place(id) == coordinates }) {
-                        add(place(target))
-                    }
-                }
-            }
+        fun coordinate(first: Long, second: Long): Long {
+            val shift = second - first
+            return first + (targetShiftByAnchorShift[shift] ?: -targetShiftByAnchorShift.getValue(-shift))
         }
-        val (x, y) = matches.single()
-        return "$x,$y"
+
+        return "${coordinate(light1.x, light2.x)},${coordinate(light1.y, light2.y)}"
     }
 
     println("Part 1: " + part1())
