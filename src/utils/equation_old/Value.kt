@@ -1,4 +1,4 @@
-package utils.equation
+package utils.equation_old
 
 class Value<T : Number> private constructor(
     val name: String?,

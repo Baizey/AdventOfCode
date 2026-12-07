@@ -1,6 +1,6 @@
 @file:Suppress("UNCHECKED_CAST")
 
-package utils.equation
+package utils.equation_old
 
 interface Equation<T : Number> {
     fun clone(): Equation<T>

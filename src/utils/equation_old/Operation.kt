@@ -1,7 +1,4 @@
-package utils.equation
-
-import java.math.BigInteger
-import kotlin.math.abs
+package utils.equation_old
 
 abstract class Operation<T : Number>(
     val left: ResolvableEquation<T>,
