@@ -17,12 +17,12 @@ fun main() {
         var count = 0L
 
         grid.eachPoint { at ->
-            if (at.value(grid) != wall) return@eachPoint
+            if (at.value() != wall) return@eachPoint
             Bounds(1, min(maxX - at.x, maxY - at.y), 0, 0).eachPoint {
                 val tmp = at.clone(Direction.east, it.x)
-                if (tmp.value(grid) != wall) return@eachPoint
-                if (tmp.move(Direction.south, it.x).value(grid) != wall) return@eachPoint
-                if (tmp.move(Direction.west, it.x).value(grid) != wall) return@eachPoint
+                if (tmp.value() != wall) return@eachPoint
+                if (tmp.move(Direction.south, it.x).value() != wall) return@eachPoint
+                if (tmp.move(Direction.west, it.x).value() != wall) return@eachPoint
                 count++
             }
         }
@@ -34,15 +34,15 @@ fun main() {
         var count = 0L
 
         grid.eachPoint { at ->
-            if (at.value(grid) != wall) return@eachPoint
+            if (at.value() != wall) return@eachPoint
             Bounds(1, maxX - at.x, 0, maxY - at.y).eachPoint {
                 val tmp = at.clone()
                 tmp.move(Direction.east, it.x).move(Direction.south, it.y)
-                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                if (tmp.valueOrNull() != wall) return@eachPoint
                 tmp.move(Direction.south, it.x).move(Direction.west, it.y)
-                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                if (tmp.valueOrNull() != wall) return@eachPoint
                 tmp.move(Direction.west, it.x).move(Direction.north, it.y)
-                if (tmp.valueOrNull(grid) != wall) return@eachPoint
+                if (tmp.valueOrNull() != wall) return@eachPoint
                 count++
             }
         }

@@ -3,6 +3,7 @@ package utils
 import utils.Input.submit
 import utils.grid.Bounds
 import utils.grid.Nav
+import utils.grid.NavBound
 
 object Helpers {
     fun Any.println(level: Int? = null) = if (level != null) submit(level) else println(this)
@@ -13,12 +14,12 @@ object Helpers {
         return map
     }
 
-    fun <T> List<List<T>>.eachPoint(lambda: (it: Nav) -> Unit) {
+    fun <T> List<MutableList<T>>.eachPoint(lambda: (it: NavBound<T>) -> Unit) {
         val maxX = this[0].lastIndex
         val maxY = this.lastIndex
         for (y in 0..maxY) {
             for (x in 0..maxX) {
-                lambda(Nav(x, y))
+                lambda(NavBound(x, y, this))
             }
         }
     }
