@@ -12,6 +12,8 @@ open class NavBound<T>(
         direction: Direction = Direction.none,
     ) : this(x.toLong(), y.toLong(), grid, direction)
 
+    fun fixed(): FixedNav = FixedNav(x, y)
+
     open fun xyDirs(stepsAway: Long = 1L): List<NavBound<T>> {
         return if (stepsAway == 1L)
             Direction.xyDirs.map { this + it }
